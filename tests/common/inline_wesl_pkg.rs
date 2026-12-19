@@ -1,9 +1,9 @@
 #[macro_export]
 macro_rules! inline_wesl_pkg {
     (use $deps:expr, $name:literal => $module_name:literal: $($body:tt)+) => {
-        wesl::CodegenPkg {
+        wesl::package::StaticPackage {
             crate_name: $name,
-            root: &wesl::CodegenModule {
+            root: &wesl::package::StaticPackageModule {
                 name: $module_name,
                 source: {
                     stringify!($($body)+)

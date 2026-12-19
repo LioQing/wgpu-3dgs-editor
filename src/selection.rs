@@ -305,7 +305,7 @@ impl SelectionExpr {
 ///     ])
 ///     .resolver({
 ///         let mut resolver =
-///             wesl::StandardResolver::new("path/to/my/folder/containing/wesl");
+///             wesl::resolver::StandardResolver::new("path/to/my/folder/containing/wesl");
 ///         // Required for using core buffer structs.
 ///         resolver.add_package(&core::shader::PACKAGE);
 ///         // Optionally add this for some utility functions.
@@ -651,7 +651,7 @@ impl<G: GaussianPod> SelectionBundle<G> {
             .label("Selection Primitive Operations")
             .bind_group_layout(&Self::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR)
             .resolver({
-                let mut resolver = wesl::PkgResolver::new();
+                let mut resolver = wesl::resolver::PackageResolver::new();
                 resolver.add_package(&core::shader::PACKAGE);
                 resolver.add_package(&shader::PACKAGE);
                 resolver
@@ -698,7 +698,7 @@ impl<G: GaussianPod> SelectionBundle<G> {
     /// - Bind group 0 is [`SelectionBundle::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR`].
     /// - Bind group 1 is [`SelectionBundle::SPHERE_BIND_GROUP_LAYOUT_DESCRIPTOR`].
     pub fn create_sphere_bundle(device: &wgpu::Device) -> ComputeBundle<()> {
-        let mut resolver = wesl::PkgResolver::new();
+        let mut resolver = wesl::resolver::PackageResolver::new();
         resolver.add_package(&core::shader::PACKAGE);
         resolver.add_package(&shader::PACKAGE);
 
@@ -751,7 +751,7 @@ impl<G: GaussianPod> SelectionBundle<G> {
     /// - Bind group 0 is [`SelectionBundle::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR`].
     /// - Bind group 1 is [`SelectionBundle::BOX_BIND_GROUP_LAYOUT_DESCRIPTOR`].
     pub fn create_box_bundle(device: &wgpu::Device) -> ComputeBundle<()> {
-        let mut resolver = wesl::PkgResolver::new();
+        let mut resolver = wesl::resolver::PackageResolver::new();
         resolver.add_package(&core::shader::PACKAGE);
         resolver.add_package(&shader::PACKAGE);
 

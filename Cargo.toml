@@ -1,13 +1,13 @@
 [package]
 name = "wgpu-3dgs-editor"
-version = "0.8.0"
+version = "0.9.0"
 edition = "2024"
 authors = ["Lio Qing"]
 license = "MIT OR Apache-2.0"
 description = "A 3D Gaussian splatting editing library written in Rust using wgpu."
 readme = "README.md"
 include = [
-    "README.md",
+    "/README.md",
     "LICENSE-MIT",
     "LICENSE-APACHE",
     "CHANGELOG.md",
@@ -16,7 +16,6 @@ include = [
     "src/**/*",
 ]
 repository = "https://github.com/LioQing/wgpu-3dgs-editor"
-homepage = "https://github.com/LioQing/wgpu-3dgs-editor"
 keywords = ["gaussian-splatting", "wgpu", "graphics", "ply", "spz"]
 categories = ["graphics", "wasm"]
 
@@ -49,7 +48,7 @@ all-features = true
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 
 [dependencies]
-wgpu-3dgs-core = { version = "0.8" }
+wgpu-3dgs-core = { version = "0.9" }
 
 bytemuck = { version = "1.25", features = [
     "derive",
@@ -57,13 +56,13 @@ bytemuck = { version = "1.25", features = [
     "min_const_generics",
 ] }
 bitflags = { version = "2.13", features = ["bytemuck"] }
-glam = { version = "0.33", features = ["bytemuck"] }
+glam = { version = "0.34", features = ["bytemuck"] }
 half = { version = "2.7", features = ["bytemuck"] }
 log = "0.4"
 paste = "1.0"
 thiserror = "2.0"
-wgpu = "30.0"
-wesl = "0.4"
+wgpu = "31.0"
+wesl = "0.6"
 
 [patch.crates-io]
 wgpu-3dgs-core = { git = "https://github.com/LioQing/wgpu-3dgs-core" }

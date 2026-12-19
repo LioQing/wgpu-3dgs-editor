@@ -2,9 +2,9 @@
 
 Please also check out the [`wgpu-3dgs-viewer` changelog](https://github.com/LioQing/wgpu-3dgs-viewer/blob/master/CHANGELOG.md) and [`wgpu-3dgs-core` changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md).
 
-## [Unreleased]
+## [0.9.0](https://crates.io/crates/wgpu-3dgs-editor/0.9.0) - 2026-12-20
 
-This version introduced a lot of breaking changes to `wgpu-3dgs-core`, you can also read the changelog for it to see what has changed.
+See the [`wgpu-3dgs-core` 0.9.0 changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md#090---2026-12-20) for breaking changes in the re-exported `core` API.
 
 ### Added
 
@@ -12,10 +12,13 @@ This version introduced a lot of breaking changes to `wgpu-3dgs-core`, you can a
 
 ### Changed
 
+- ⚡ Upgrade `wgpu-3dgs-core` to 0.9, `wgpu` to 31, `glam` to 0.34, and `wesl` to 0.6. [#18](https://github.com/LioQing/wgpu-3dgs-editor/pull/18)
+- 🔓 Mark shader utilities and constants `public` so custom WESL packages can continue importing them. [#18](https://github.com/LioQing/wgpu-3dgs-editor/pull/18)
 - 🧩 Update examples, tests, and documentation to use `PackedGaussian<Sh..., Cov...>` instead of the deprecated `GaussianPodWithSh...Cov3d...Configs` aliases. [#16](https://github.com/LioQing/wgpu-3dgs-editor/pull/16)
 
 ### Breaking Changes
 
+- `shader::PACKAGE` and the shader `MODULE` constants now use `wesl::package::StaticPackage` and `StaticPackageModule`. Custom shaders should use `wesl::resolver::PackageResolver` or `wesl::resolver::StandardResolver`. [#18](https://github.com/LioQing/wgpu-3dgs-editor/pull/18)
 - Change `Editor::new` to accept typed or runtime-degree sources and return `Result<Self, ShDegreeMismatchError>` when checking that the source SH degree matches the GPU storage degree. [#16](https://github.com/LioQing/wgpu-3dgs-editor/pull/16)
 - Update native `Gaussian::color` values to use `Vec4` with floating-point linear RGB and opacity instead of `U8Vec4`, following `wgpu-3dgs-core`. [#16](https://github.com/LioQing/wgpu-3dgs-editor/pull/16)
 

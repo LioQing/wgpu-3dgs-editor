@@ -4,7 +4,7 @@ import wgpu_3dgs_core::{
 };
 
 // Convert RGB color to HSV color.
-fn rgb_to_hsv(c: vec3<f32>) -> vec3<f32> {
+public fn rgb_to_hsv(c: vec3<f32>) -> vec3<f32> {
     const k = vec4<f32>(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
     let p = select(vec4<f32>(c.bg, k.wz), vec4<f32>(c.gb, k.xy), c.b < c.g);
     let q = select(vec4<f32>(p.xyw, c.r), vec4<f32>(c.r, p.yzx), p.x < c.r);
@@ -15,7 +15,7 @@ fn rgb_to_hsv(c: vec3<f32>) -> vec3<f32> {
 }
 
 // Convert HSV color to RGB color.
-fn hsv_to_rgb(c: vec3<f32>) -> vec3<f32> {
+public fn hsv_to_rgb(c: vec3<f32>) -> vec3<f32> {
     const k = vec4<f32>(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
     let p = abs(fract(c.xxx + k.xyz) * 6.0 - k.www);
     return c.z * mix(k.xxx, saturate(p - k.xxx), c.y);
@@ -27,7 +27,7 @@ fn hsv_to_rgb(c: vec3<f32>) -> vec3<f32> {
 // This function adds the hue and multiplies saturation and value.
 //
 // This function modifies HSV and returns HSV.
-fn apply_hsv(hsv: vec3<f32>, apply_hsv: vec3<f32>) -> vec3<f32> {
+public fn apply_hsv(hsv: vec3<f32>, apply_hsv: vec3<f32>) -> vec3<f32> {
     return saturate(vec3<f32>(
         (hsv.x + apply_hsv.x) % 1.0,
         hsv.y * apply_hsv.y,
@@ -38,7 +38,7 @@ fn apply_hsv(hsv: vec3<f32>, apply_hsv: vec3<f32>) -> vec3<f32> {
 // Apply contrast to a color.
 //
 // Normally the range is [-1, 1].
-fn apply_contrast(rgb: vec3<f32>, contrast: f32) -> vec3<f32> {
+public fn apply_contrast(rgb: vec3<f32>, contrast: f32) -> vec3<f32> {
     const contrast_const = 259.0 / 255.0;
     let contrast_factor = contrast_const * (contrast + 1.0) / (contrast_const - contrast);
     return (rgb - 0.5) * contrast_factor + 0.5;
@@ -47,19 +47,19 @@ fn apply_contrast(rgb: vec3<f32>, contrast: f32) -> vec3<f32> {
 // Apply exposure to a color.
 //
 // Normally the range is [-5, 5].
-fn apply_exposure(rgb: vec3<f32>, exposure: f32) -> vec3<f32> {
+public fn apply_exposure(rgb: vec3<f32>, exposure: f32) -> vec3<f32> {
     return rgb * exp2(exposure);
 }
 
 // Apply gamma correction to a color.
 //
 // Normally the range is [0, 5].
-fn apply_gamma(rgb: vec3<f32>, gamma: f32) -> vec3<f32> {
+public fn apply_gamma(rgb: vec3<f32>, gamma: f32) -> vec3<f32> {
     return pow(rgb, vec3<f32>(1.0 / gamma));
 }
 
 // Helper function to do quaternion multiplication.
-fn quat_mul(a: vec4<f32>, b: vec4<f32>) -> vec4<f32> {
+public fn quat_mul(a: vec4<f32>, b: vec4<f32>) -> vec4<f32> {
     return vec4<f32>(
         a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
         a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
@@ -69,7 +69,7 @@ fn quat_mul(a: vec4<f32>, b: vec4<f32>) -> vec4<f32> {
 }
 
 // Apply the model transform and rotation scale to a Gaussian.
-@if(cov3d_rot_scale) fn apply_scale_rot(
+@if(cov3d_rot_scale) public fn apply_scale_rot(
     model_transform: ModelTransform,
     rot_scale: RotScale,
     gaussian: Gaussian,
@@ -90,7 +90,7 @@ fn quat_mul(a: vec4<f32>, b: vec4<f32>) -> vec4<f32> {
 //
 // This is identical to `apply_scale_rot` for `cov3d_single` configuration with
 // the second parameter being a compact covariance matrix.
-fn apply_scale_rot_cov3d(
+public fn apply_scale_rot_cov3d(
     scale_rot: mat3x3<f32>,
     cov3d: array<f32, 6>,
 ) -> array<f32, 6> {
@@ -107,7 +107,7 @@ fn apply_scale_rot_cov3d(
 }
 
 // Apply a scale rotation matrix to a Gaussian.
-@if(cov3d_single) fn apply_scale_rot(
+@if(cov3d_single) public fn apply_scale_rot(
     scale_rot: mat3x3<f32>,
     gaussian: Gaussian,
 ) -> array<f32, 6> {
@@ -115,7 +115,7 @@ fn apply_scale_rot_cov3d(
 }
 
 // Apply a scale rotation matrix to a Gaussian.
-@if(cov3d_half) fn apply_scale_rot(
+@if(cov3d_half) public fn apply_scale_rot(
     scale_rot: mat3x3<f32>,
     gaussian: Gaussian,
 ) -> array<u32, 3> {
@@ -131,7 +131,7 @@ fn apply_scale_rot_cov3d(
 // A struct for all the basic color related modifiers.
 //
 // Corresponds to `BasicColorModifiersPod`.
-struct BasicColorModifiers {
+public struct BasicColorModifiers {
     // If any value is negative, then it is used to override the RGB color,
     // otherwise it is used to apply HSV modifications.
     rgb_or_hsv: vec3<f32>,
@@ -148,7 +148,7 @@ struct BasicColorModifiers {
 // Apply the basic color modifiers.
 //
 // This is the default implementation for the ModifierBundle.
-fn apply_basic_color_modifiers(
+public fn apply_basic_color_modifiers(
     modifiers: BasicColorModifiers,
     in_color: vec4<f32>,
 ) -> vec4<f32> {
@@ -174,13 +174,13 @@ fn apply_basic_color_modifiers(
 // The rotation and scale for per Gaussian transform.
 //
 // Corresponds to `RotScalePod`.
-struct RotScale {
+public struct RotScale {
     rot: vec4<f32>,
     scale: vec3<f32>,
 }
 
 // Convert a rotation scale to a scale rotation matrix.
-fn rot_scale_scale_rot_mat(rot_scale: RotScale) -> mat3x3<f32> {
+public fn rot_scale_scale_rot_mat(rot_scale: RotScale) -> mat3x3<f32> {
     let rot = rot_scale.rot;
     let scale = rot_scale.scale;
 
@@ -225,7 +225,7 @@ fn rot_scale_scale_rot_mat(rot_scale: RotScale) -> mat3x3<f32> {
 // Transform related parameters are applied using model and per Gaussian transforms.
 // The model transform is applied with ModelTransform struct,
 // and the per Gaussian transform is applied with RotScale struct.
-fn apply_basic_transform_modifiers(
+public fn apply_basic_transform_modifiers(
     model_transform: ModelTransform,
     rot_scale: RotScale,
     in_gaussian: Gaussian,

@@ -32,11 +32,9 @@ impl SelectionBuffer {
 }
 
 impl BufferWrapper for SelectionBuffer {
-    const DEFAULT_USAGES: wgpu::BufferUsages = wgpu::BufferUsages::from_bits_retain(
-        wgpu::BufferUsages::STORAGE.bits()
-            | wgpu::BufferUsages::COPY_DST.bits()
-            | wgpu::BufferUsages::COPY_SRC.bits(),
-    );
+    const DEFAULT_USAGES: wgpu::BufferUsages = wgpu::BufferUsages::STORAGE
+        .union(wgpu::BufferUsages::COPY_DST)
+        .union(wgpu::BufferUsages::COPY_SRC);
 
     fn buffer(&self) -> &wgpu::Buffer {
         &self.0

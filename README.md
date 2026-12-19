@@ -47,6 +47,7 @@ You can use [`Editor`] and [`SelectionModifier::new_with_basic_modifier`] to man
 
 ```rust ignore
 use wgpu_3dgs_editor as gs;
+use gs::core::{BufferWrapper, GaussiansSource, WriteIterGaussian};
 
 type GaussianPod = gs::core::PackedGaussian<gs::core::ShSingle, gs::core::CovRotScale>;
 
@@ -68,8 +69,8 @@ let mut basic_selection_modifier =
         &editor.model_transform_buffer,
         &editor.gaussian_transform_buffer,
         vec![
-            gs::SelectionBundle::create_box_bundle::<GaussianPod>(&device),
-            gs::SelectionBundle::create_sphere_bundle::<GaussianPod>(&device),
+            gs::SelectionBundle::<GaussianPod>::create_box_bundle(&device),
+            gs::SelectionBundle::<GaussianPod>::create_sphere_bundle(&device),
         ],
     );
 
@@ -157,6 +158,7 @@ This crate depends on the following crates:
 
 | `wgpu-3dgs-editor` | `wgpu` | `glam` | `wesl` |
 | ------------------ | ------ | ------ | ------ |
+| 0.9                | 31.0   | 0.34   | 0.6    |
 | 0.8                | 30.0   | 0.33   | 0.4    |
 | 0.7                | 29.0   | 0.32   | 0.3    |
 | 0.6                | 28.0   | 0.30   | 0.3    |

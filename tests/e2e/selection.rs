@@ -192,7 +192,7 @@ fn test_selection_bundle_evaluate_when_expr_is_complement_should_invert_selectio
     );
 }
 
-const TEST_UNARY_PACKAGE: wesl::CodegenPkg = inline_wesl_pkg!(
+const TEST_UNARY_PACKAGE: wesl::package::StaticPackage = inline_wesl_pkg!(
     use [&wgpu_3dgs_editor::core::shader::PACKAGE],
 
     "test_unary": // Always set odd indices
@@ -249,7 +249,7 @@ fn test_selection_bundle_evaluate_when_expr_is_unary_should_correctly_select_gau
     let bundle = ComputeBundleBuilder::new()
         .bind_group_layouts([&SelectionBundle::<G>::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR])
         .resolver({
-            let mut resolver = wesl::PkgResolver::new();
+            let mut resolver = wesl::resolver::PackageResolver::new();
             resolver.add_package(&TEST_UNARY_PACKAGE);
             resolver.add_package(&wgpu_3dgs_core::shader::PACKAGE);
             resolver
@@ -266,7 +266,7 @@ fn test_selection_bundle_evaluate_when_expr_is_unary_should_correctly_select_gau
     test_selection_bundle_evaluate_helper(&ctx, vec![bundle], |l, _| l.unary(0, vec![]), 0b1011);
 }
 
-const TEST_BINARY_PACKAGE: wesl::CodegenPkg = inline_wesl_pkg!(
+const TEST_BINARY_PACKAGE: wesl::package::StaticPackage = inline_wesl_pkg!(
     use [&wgpu_3dgs_editor::core::shader::PACKAGE],
 
     "test_binary": // Use source if first half, dest otherwise
@@ -325,7 +325,7 @@ fn test_selection_bundle_evaluate_when_expr_is_binary_should_correctly_select_ga
     let bundle = ComputeBundleBuilder::new()
         .bind_group_layouts([&SelectionBundle::<G>::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR])
         .resolver({
-            let mut resolver = wesl::PkgResolver::new();
+            let mut resolver = wesl::resolver::PackageResolver::new();
             resolver.add_package(&TEST_BINARY_PACKAGE);
             resolver.add_package(&wgpu_3dgs_core::shader::PACKAGE);
             resolver
@@ -347,7 +347,7 @@ fn test_selection_bundle_evaluate_when_expr_is_binary_should_correctly_select_ga
     );
 }
 
-const TEST_SELECTION_PACKAGE: wesl::CodegenPkg = inline_wesl_pkg!(
+const TEST_SELECTION_PACKAGE: wesl::package::StaticPackage = inline_wesl_pkg!(
     use [&wgpu_3dgs_editor::core::shader::PACKAGE],
 
     "test_selection": // Select by position
@@ -427,7 +427,7 @@ fn test_selection_bundle_evaluate_when_expr_is_selection_should_select_by_positi
             &TEST_SELECTION_PACKAGE_BIND_GROUP_LAYOUT,
         ])
         .resolver({
-            let mut resolver = wesl::PkgResolver::new();
+            let mut resolver = wesl::resolver::PackageResolver::new();
             resolver.add_package(&TEST_SELECTION_PACKAGE);
             resolver.add_package(&wgpu_3dgs_core::shader::PACKAGE);
             resolver
