@@ -18,6 +18,7 @@
 
 use clap::{Parser, ValueEnum};
 use glam::*;
+use wesl::resolver::StandardResolver;
 
 use wgpu::util::DeviceExt;
 use wgpu_3dgs_editor::{
@@ -183,8 +184,7 @@ async fn main() {
             ..Default::default()
         })
         .resolver({
-            let mut resolver =
-                wesl::StandardResolver::new("examples/shader/custom_modify_selection");
+            let mut resolver = StandardResolver::new("examples/shader/custom_modify_selection");
             resolver.add_package(&gs::core::shader::PACKAGE);
             resolver
         })
@@ -204,7 +204,7 @@ async fn main() {
                 ])
                 .resolver({
                     let mut resolver =
-                        wesl::StandardResolver::new("examples/shader/custom_modify_selection");
+                        StandardResolver::new("examples/shader/custom_modify_selection");
                     resolver.add_package(&gs::core::shader::PACKAGE);
                     resolver.add_package(&gs::shader::PACKAGE);
                     resolver
@@ -267,7 +267,7 @@ async fn main() {
                 ])
                 .resolver({
                     let mut resolver =
-                        wesl::StandardResolver::new("examples/shader/custom_modify_selection");
+                        StandardResolver::new("examples/shader/custom_modify_selection");
                     resolver.add_package(&gs::core::shader::PACKAGE);
                     resolver.add_package(&gs::shader::PACKAGE);
                     resolver

@@ -101,7 +101,7 @@ use crate::{
 ///     ])
 ///     .resolver({
 ///         let mut resolver =
-///             wesl::StandardResolver::new("path/to/my/folder/containing/wesl");
+///             wesl::resolver::StandardResolver::new("path/to/my/folder/containing/wesl");
 ///         // Required for using core buffer structs.
 ///         resolver.add_package(&core::shader::PACKAGE);
 ///         // Optionally add this for some utility functions.
@@ -379,7 +379,7 @@ impl<G: GaussianPod> BasicModifierBundle<G> {
     /// Creates a new [`ComputeBundleBuilder`] for the basic modifier.
     fn create_bundle_builder<'a>(
         has_selection: bool,
-    ) -> ComputeBundleBuilder<'a, wesl::PkgResolver> {
+    ) -> ComputeBundleBuilder<'a, wesl::resolver::PackageResolver> {
         ComputeBundleBuilder::new()
             .label("Basic Modifier")
             .bind_group_layouts([
@@ -390,7 +390,7 @@ impl<G: GaussianPod> BasicModifierBundle<G> {
                 },
             ])
             .resolver({
-                let mut resolver = wesl::PkgResolver::new();
+                let mut resolver = wesl::resolver::PackageResolver::new();
                 resolver.add_package(&core::shader::PACKAGE);
                 resolver.add_package(&shader::PACKAGE);
                 resolver
