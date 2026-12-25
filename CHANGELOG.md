@@ -2,7 +2,7 @@
 
 Please also check out the [`wgpu-3dgs-viewer` changelog](https://github.com/LioQing/wgpu-3dgs-viewer/blob/master/CHANGELOG.md) and [`wgpu-3dgs-core` changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md).
 
-## [0.9.0](https://crates.io/crates/wgpu-3dgs-editor/0.9.0) - 2026-12-20
+## [0.9.0](https://crates.io/crates/wgpu-3dgs-editor/0.9.0) - 2026-12-25
 
 See the [`wgpu-3dgs-core` 0.9.0 changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md#090---2026-12-20) for breaking changes in the re-exported `core` API.
 
